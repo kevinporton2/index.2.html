@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary Surprise</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6f2;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+        .live-banner {
+            background: #ffecf5;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px dashed #ff69b4;
+        }
+        input[type="text"], input[type="date"], textarea {
+            display: block;
+            margin: 10px auto;
+            padding: 12px;
+            width: 85%;
+            border: 1px solid #ffb3d9;
+            border-radius: 8px;
+            outline: none;
+        }
+        textarea { height: 100px; resize: vertical; border: 2px solid #ff69b4; }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #ff1493; transform: scale(1.05); }
+        .secondary-btn { background-color: #f8f9fa; color: #ff69b4; border: 1px solid #ff69b4; }
+        .reset-btn { background-color: #fce4ec; color: #d81b60; border: 1px solid #d81b60; font-size: 0.85em; }
+        .page { display: none; margin-top: 20px; }
+        
+        .letter-content {
+            text-align: left;
+            padding: 25px;
+            line-height: 1.8;
+            background: #fffafa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .user-message-box {
+            color: #c2185b;
+            font-weight: bold;
+            white-space: pre-wrap;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff;
+            border-left: 5px solid #ff69b4;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .memory-pic img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px dashed #ff69b4;
+        }
+        .file-input { display: none; }
+
+        /* Heart Animation */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 20px;
+            color: #ff69b4;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="welcome-header" class="live-banner">
+            <h1>My Awesome Site is Live!</h1>
+            <p>This is my first website on GitHub Pages.</p>
+        </div>
+
+        <div id="login-page">
+            <h2>Anniversary Login</h2>
+            <input type="text" id="login-username" placeholder="Username">
+            <input type="date" id="login-date">
+            <button onclick="checkLogin()">Login</button>
+            <br>
+            <button class="reset-btn" onclick="resetPassword()">Forgot Password/Date? Reset Here</button>
+            <hr>
+            <button class="secondary-btn" onclick="showRegistration()">Create New Account</button>
+        </div>
+
+        <div id="register-page" class="page">
+            <h1>Create Account</h1>
+            <input type="text" id="reg-username" placeholder="Choose Username">
+            <input type="date" id="reg-date">
+            <button onclick="handleRegister()">Register</button>
+            <button class="secondary-btn" onclick="showLogin()">Back</button>
+        </div>
+
+        <div id="page1" class="page">
+            <h2>Letter for <span class="current-user-span"></span></h2>
+            <div class="letter-content">
+                <p>Sometimes I just sit and wonder how I got so lucky...</p>
+                <div id="p1-output" class="user-message-box" style="display:none;"></div>
+                <p>You are the most beautiful soul I have ever known.</p>
+            </div>
+            <div id="p1-creator">
+                <h3>Create Your Message</h3>
+                <textarea id="p1-input" placeholder="Type your personal letter here..."></textarea>
+                <button onclick="saveP1()">Save Message</button>
+            </div>
+            <button onclick="showPage(2)">Next: Memories</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h2>Our Memories</h2>
+            <div class="memory-grid">
+                <div class="memory-pic"><img id="i1" src="https://via.placeholder.com/300?text=Photo+1" onclick="document.getElementById('u1').click();"><input type="file" id="u1" class="file-input" onchange="previewImage(event, 'i1')"><input type="text" id="c1" placeholder="Caption 1"></div>
+                <div class="memory-pic"><img id="i2" src="https://via.placeholder.com/300?text=Photo+2" onclick="document.getElementById('u2').click();"><input type="file" id="u2" class="file-input" onchange="previewImage(event, 'i2')"><input type="text" id="c2" placeholder="Caption 2"></div>
+                <div class="memory-pic"><img id="i3" src="https://via.placeholder.com/300?text=Photo+3" onclick="document.getElementById('u3').click();"><input type="file" id="u3" class="file-input" onchange="previewImage(event, 'i3')"><input type="text" id="c3" placeholder="Caption 3"></div>
+                <div class="memory-pic"><img id="i4" src="https://via.placeholder.com/300?text=Photo+4" onclick="document.getElementById('u4').click();"><input type="file" id="u4" class="file-input" onchange="previewImage(event, 'i4')"><input type="text" id="c4" placeholder="Caption 4"></div>
+            </div>
+            <button onclick="saveCaptions()">Save Captions</button>
+            <br>
+            <button onclick="showPage(3)">Next: Final Part</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h2>Thank You, My Love</h2>
+            <div class="letter-content">
+                <div id="p3-output" class="user-message-box" style="display:none;"></div>
+                <p style="text-align: right; margin-top: 20px;">
+                    With all my love,<br>
+                    <strong id="final-signature-display">...</strong>
+                </p>
+            </div>
+            <div id="p3-creator">
+                <textarea id="p3-input" placeholder="Write your thank you..."></textarea>
+                <input type="text" id="signature-input" placeholder="Your Name">
+                <button onclick="saveP3()">Save Final Part</button>
+            </div>
+            <button class="secondary-btn" onclick="location.reload()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = "";
+
+        function handleRegister() {
+            const user = document.getElementById('reg-username').value.trim().toLowerCase();
+            const date = document.getElementById('reg-date').value;
+            if (!user || !date) return alert("Please fill in both name and date!");
+            let accounts = JSON.parse(localStorage.getItem('allAccounts')) || [];
+            if (accounts.some(acc => acc.username === user)) return alert("Username already exists! Use the reset button if you forgot the date.");
+            accounts.push({ username: user, date: date });
+            localStorage.setItem('allAccounts', JSON.stringify(accounts));
+            alert("Account created! You can now login.");
+            showLogin();
+        }
+
+        function checkLogin() {
+            const userIn = document.getElementById('login-username').value.trim().toLowerCase();
+            const dateIn = document.getElementById('login-date').value;
+            let accounts = JSON.parse(localStorage.getItem('allAccounts')) || [];
+            const found = accounts.find(acc => acc.username === userIn && acc.date === dateIn);
+
+            if (found || (userIn === "kevinportongaming" && dateIn === "2026-02-01")) {
+                currentUser = userIn;
+                document.querySelectorAll('.current-user-span').forEach(s => s.innerText = currentUser);
+                document.getElementById('welcome-header').style.display = 'none';
+                loadUserData();
+                showPage(1);
+            } else { alert("Login failed! Check your details."); }
+        }
+
+        // --- RESET PASSWORD LOGIC ---
+        function resetPassword() {
+            const userToReset = prompt("Enter the Username you want to reset:");
+            if (!userToReset) return;
+            
+            let accounts = JSON.parse(localStorage.getItem('allAccounts')) || [];
+            const index = accounts.findIndex(acc => acc.username === userToReset.toLowerCase());
+
+            if (index !== -1) {
+                if (confirm("Reset password for " + userToReset + "? You will need to Register again with a new date.")) {
+                    accounts.splice(index, 1); // Delete old password
+                    localStorage.setItem('allAccounts', JSON.stringify(accounts));
+                    alert("Password reset! Go to 'Create Account' to set a new date.");
+                    showRegistration();
+                }
+            } else {
+                alert("Username not found.");
+            }
+        }
+
+        function loadUserData() {
+            const m1 = localStorage.getItem('p1_' + currentUser);
+            if (m1) { document.getElementById('p1-output').innerText = m1; document.getElementById('p1-output').style.display = 'block'; document.getElementById('p1-creator').style.display = 'none'; }
+            const m3 = localStorage.getItem('p3_' + currentUser);
+            const sig = localStorage.getItem('sig_' + currentUser);
+            if (m3) { 
+                document.getElementById('p3-output').innerText = m3; 
+                document.getElementById('p3-output').style.display = 'block'; 
+                document.getElementById('final-signature-display').innerText = sig || "Someone Special";
+                document.getElementById('p3-creator').style.display = 'none'; 
+            }
+            for(let i=1; i<=4; i++) {
+                const cap = localStorage.getItem('cap'+i+'_'+currentUser);
+                if(cap) document.getElementById('c'+i).value = cap;
+            }
+        }
+
+        function saveP1() {
+            const val = document.getElementById('p1-input').value;
+            if(val) { localStorage.setItem('p1_'+currentUser, val); loadUserData(); }
+        }
+
+        function saveP3() {
+            const msg = document.getElementById('p3-input').value;
+            const sig = document.getElementById('signature-input').value;
+            if(msg && sig) { localStorage.setItem('p3_'+currentUser, msg); localStorage.setItem('sig_'+currentUser, sig); loadUserData(); }
+        }
+
+        function saveCaptions() {
+            for(let i=1; i<=4; i++) localStorage.setItem('cap'+i+'_'+currentUser, document.getElementById('c'+i).value);
+            alert("Captions Saved!");
+        }
+
+        function showPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('page' + num).style.display = 'block';
+            if(num === 3) startHeartRain();
+        }
+
+        function startHeartRain() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️'; heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+
+        function showRegistration() { document.getElementById('login-page').style.display = 'none'; document.getElementById('register-page').style.display = 'block'; }
+        function showLogin() { document.getElementById('register-page').style.display = 'none'; document.getElementById('login-page').style.display = 'block'; }
+        function previewImage(event, imgId) {
+            const reader = new FileReader();
+            reader.onload = function() { document.getElementById(imgId).src = reader.result; };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+</body>
+</html>
